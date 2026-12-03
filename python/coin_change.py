@@ -1,0 +1,25 @@
+# ======================================
+# LeetCode Problem: coin change
+# Language: python
+# Link: https://leetcode.com/problems/coin-change/
+# Synced by: LinkCode
+# Date: 12/3/2026, 10:18:52 AM
+# ======================================
+
+
+class Solution(object):
+    def coinChange(self, coins, amount):
+        """
+        :type coins: List[int]
+        :type amount: int
+        :rtype: int
+        """
+        dp = [float("inf")]* (amount + 1)
+        dp[0] = 0 
+        for i in range(1,amount + 1):
+            for coin in coins:
+                if coin <= i:
+                    dp[i] = min(dp[i],dp[i-coin]+1)
+        if dp[amount] == float('inf'):
+            return -1
+        return dp[amount]
